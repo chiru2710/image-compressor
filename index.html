@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Image KB Increase/Decrease</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <h1>Image KB Increase / Decrease </h1>
+      
+      <div class="controls">
+        <div class="control-block">
+          <label>Choose Image</label>
+          <input id="fileInput" type="file" accept="image/*">
+        </div>
+
+        <div class="control-block">
+          <label>Mode</label>
+          <div class="radio-group">
+            <label><input type="radio" name="mode" value="decrease" checked> Decrease (KB)</label>
+            <label><input type="radio" name="mode" value="increase"> Increase (KB)</label>
+          </div>
+        </div>
+
+        <div class="control-block">
+          <label for="targetKB">Target (KB)</label>
+          <input id="targetKB" type="number" min="5" placeholder="e.g. 150">
+        </div>
+
+        <div class="control-block">
+          <label for="maxScale">Max scale</label>
+          <input id="maxScale" type="number" min="1" step="0.1" value="2" style="width:80px">
+        </div>
+
+        <div class="buttons-wrapper">
+          <button id="processBtn">Process</button>
+          <button id="resetBtn" class="secondary">Reset</button>
+        </div>
+      </div>
+
+      <div class="previews">
+        <div class="preview">
+          <h3>Original (Before)</h3>
+          <img id="beforeImg" alt="Original preview" src="" />
+          <div class="info">
+            <div class="muted" id="origName">—</div>
+            <div class="muted" id="origSize">—</div>
+          </div>
+        </div>
+
+        <div class="preview">
+          <h3>Result (After)</h3>
+          <img id="afterImg" alt="Result preview" src="" />
+          <div class="info">
+            <div class="muted" id="resInfo">—</div>
+            <div class="muted" id="resSize">—</div>
+          </div>
+
+          <div class="result-actions">
+            <a id="downloadLink" style="display:none"><button class="success" id="downloadBtn">Download</button></a>
+            <div id="progress" class="muted" style="font-size:13px"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
